@@ -40,7 +40,8 @@ Navigate the repository root folder.
    ```
 3. Create a new branch and checkout at the same time. Use the following pattern for the branch name
 
-   > ```[feature] | [bug] | [fix]/branch-description
+   > ```
+   > [feature] | [bug] | [fix]/branch-description
    > ```
 
    **Examples:**
