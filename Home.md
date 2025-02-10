@@ -1,14 +1,14 @@
 # Table of Contents
 - [Overview](#overview)
-  - [Set up VsCode as default Git editor](#set-up-vscode-as-default-git-editor)
-  - [Create a new branch](#create-a-new-branch)
-  - [Commit Changes](#commit-changes)
-  - [Aborting the Commit](#aborting-the-commit)
-  - [Add/Edit changes to the last Commit](#addedit-changes-to-the-last-commit)
-  - [Push the Changes to Remote Repository](#push-the-changes-to-remote-repository)
-  - [Undo your last commit](#undo-your-last-commit)
-  - [Stash/Unstash your changes](#stashunstash-your-changes)
-  - [Rebase the branch](#rebase-the-branch)
+- [Set up VsCode as default Git editor](#set-up-vscode-as-default-git-editor)
+- [Create a new branch](#create-a-new-branch)
+- [Commit Changes](#commit-changes)
+- [Aborting the Commit](#aborting-the-commit)
+- [Add/Edit changes to the last Commit](#addedit-changes-to-the-last-commit)
+- [Push the Changes to Remote Repository](#push-the-changes-to-remote-repository)
+- [Undo your last commit](#undo-your-last-commit)
+- [Stash/Unstash your changes](#stashunstash-your-changes)
+- [Rebase the branch](#rebase-the-branch)
 - [Deleting branches](#deleting-branches)
   - [Deleting a single branch](#deleting-a-single-branch)
   - [Deleting all branches except master](#deleting-all-branches-except-master)
@@ -21,11 +21,11 @@ You need to have `Git for Windows` installed on your machine. Following are the 
 
 Run the following commands on the Command Line or Windows Terminal
 
-## Set up VsCode as default Git editor
+# Set up VsCode as default Git editor
 ```
 git config --global core.editor "code --wait"
 ```
-## Create a new branch
+# Create a new branch
 
 Navigate the repository root folder.
 
@@ -53,7 +53,7 @@ Navigate the repository root folder.
    ```
    git checkout -b bug/pagination
    ```
-## Commit Changes
+# Commit Changes
 
 A good practice is to remain in the root repository folder, that makes it easy to stage and commit changes.
 
@@ -73,11 +73,11 @@ A good practice is to remain in the root repository folder, that makes it easy t
    
     Follow the guidelines for adding the commit message. Saving and closing the file will commit the changes.
 
-## Aborting the Commit
+# Aborting the Commit
 
 If you want to abort the commit, just leave the commit message empty. This is also mentioned in the above screenshot.
 
-## Add/Edit changes to the last Commit
+# Add/Edit changes to the last Commit
 
 You can edit the last commit in the following scenarios instead of polluting the commit history by adding unnecessary additional commits.
 
@@ -100,7 +100,7 @@ You can edit the last commit in the following scenarios instead of polluting the
    # edit the message and commit the changes
    git commit --amend
    ```
-## Push the Changes to Remote Repository
+# Push the Changes to Remote Repository
 
 1. Once the changes are committed you can push them to the remote repository.
    ```
@@ -117,13 +117,13 @@ You can edit the last commit in the following scenarios instead of polluting the
    ```
    git push --set-upstream origin feature/pagination
    ```
-## Undo your last commit
+# Undo your last commit
 
 To undo your last commit, you can follow the same approach as mentioned under:
 
 [Add/Edit changes to the last Commit](#addedit-changes-to-the-last-commit)
 
-## Stash/Unstash your changes
+# Stash/Unstash your changes
 
 Sometimes you need to pause the work you are doing and work on something else. Although you can commit your work to the branch, but you will lose the visibility of the changes you were making. There are workarounds, but best option is to temporarily stash your work instead of committing. The benefit is that you can unstash your work at later stage and review the changes before finally committing them.
 
@@ -169,7 +169,7 @@ Sometimes you need to pause the work you are doing and work on something else. A
    ```
    Use the stash index with the above commands if you want to unstash a specific stash
 
-## Rebase the branch
+# Rebase the branch
 
 Developers work on feature branches and raise PRs to merge their changes to `main` branch after review. This could leave branches, other developers are working on, out of sync. You may need to resync your branch with `main` branch before you can raise the PR. Raising the PR without syncing the changes could result in the failed build validation.
 
