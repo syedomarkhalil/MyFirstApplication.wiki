@@ -34,6 +34,8 @@ The portal follows a **Monolithic Architecture**, to keep things simple for a st
 
 A single MVC application directly calls the TVMaze API using a named HttpClient. The frontend and backend logic are coupled within the same application.
 
+### Architecture Diagram
+#
 The following diagram shows the current architecture of the application.
 
 ```mermaid
@@ -44,12 +46,12 @@ graph TD;
     B -->|HTML Response| A;
 ```
 
-The sequence diagram is below:
-
+### Sequence Diagram
+#
 ```mermaid
 sequenceDiagram
     participant User
-    participant MVCApp as .NET 8 MVC App
+    participant MVCApp as MVC App
     participant TVMazeAPI as TVMaze API
 
     User->>MVCApp: Request TV Show Details
@@ -61,9 +63,11 @@ sequenceDiagram
 ## Future Architecture
 
 - TV Show Service: A separate microservice should handle API calls to TVMaze, caches data if needed, and processes responses.
-- .NET 8 MVC App: No direct dependency on TVMaze API. It consumes data from the TV Show Service via REST API.
+- MVC App: No direct dependency on TVMaze API. It consumes data from the TV Show Service via REST API.
 - Scalability: Multiple microservices (e.g., User Management, Notifications) can be added independently later. **Future Work**
 
+### Architecture Diagram
+#
 ```mermaid
 graph TD;
     A[User] -->|Requests| B[MVC Application];
@@ -74,8 +78,8 @@ graph TD;
     B -->|HTML Response| A;
 ```
 
-Sequence Diagram
-
+### Sequence Diagram
+#
 ```mermaid
 sequenceDiagram
     participant User
