@@ -46,7 +46,7 @@ Navigate the repository root folder.
 
    **Examples:**
    
-   if you are working on a feature or a bug that has a ticket number, create a branch like below:
+   if you are working on a feature or a bug, create a branch like below:
 
    ```
    git checkout -b feature/pagination
