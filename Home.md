@@ -29,7 +29,7 @@ git config --global core.editor "code --wait"
 
 Navigate the repository root folder.
 
-1. If you are not on the main branch, checkout main branch first
+1. If you are not on the main/master branch, checkout main/master branch first
 
    ```
    git checkout main
@@ -58,11 +58,23 @@ Navigate the repository root folder.
 
 A good practice is to remain in the root repository folder, that makes it easy to stage and commit changes.
 
-1. The first step is to stage the changes.
+1. The first step is to view the changes
 
+   ```
+   git status
+   ```
+   You should see the changes in red as shown in the screenshot below:
+   
+   ![image](https://github.com/user-attachments/assets/e56a7c4b-255c-4f3b-b095-28851e5560ed)
+
+2. Next, you need to stage the changes
    ```
    git add .
    ```
+   If you run `git status` again, you will see the changes are now showing in green.
+
+   ![image](https://github.com/user-attachments/assets/b1412710-4aca-4c5c-a3ad-c0a61e9fbcc4)
+
 2. Once the changes are staged, they can be committed to the local repository
    
    ```
@@ -70,9 +82,13 @@ A good practice is to remain in the root repository folder, that makes it easy t
    ```
    If you have [set up VsCode as a git editor](#set-up-vscode-as-default-git-editor), it will pop up and you can provide the details of the changes
    
-    ![image.png](/.attachments/image-4e0e2f62-dcc2-4062-bcf9-36110e8a2dae.png)
+   ![image](https://github.com/user-attachments/assets/3963b3d8-7ed2-4fb4-aeca-3d1e803cd7b6)
    
-    Follow the guidelines for adding the commit message. Saving and closing the file will commit the changes.
+    You should write a one line message on line 1 in the above screenshot. Then add details on the next lines using bullet points using the Markdown syntax. **Markdown is a simple syntax that formats the text by using different characters**, like I made previous line bold using ** at in the beginning and end. The example of the commit message is below:
+    
+   ![image](https://github.com/user-attachments/assets/8170139d-3f96-4caf-a529-38be217d4d0f)
+
+   Saving and closing the file will commit the changes.
 
 # Aborting the Commit
 
@@ -113,10 +129,10 @@ You can edit the last commit in the following scenarios instead of polluting the
    ```
 3. If this is the first time you are pushing, you will be prompted to set an upstream branch. Just copy and paste the highlighted suggestion.
 
-   ![image.png](/.attachments/image-03aac18f-346b-4c9e-bd08-3078c44f19e8.png)
+   ![image](https://github.com/user-attachments/assets/3aef7e77-3bf8-42c7-824f-0bfbb8278737)
 
    ```
-   git push --set-upstream origin feature/pagination
+   git push --set-upstream origin feature/tv-shows-webapi
    ```
 # Undo your last commit
 
@@ -145,7 +161,7 @@ Sometimes you need to pause the work you are doing and work on something else. A
    ```
    It will display a list of all the stashes
 
-   ![image.png](/.attachments/image-36d8bf2f-3908-4aaa-bbe5-f14a04d5bd6b.png)
+   ![image](https://github.com/user-attachments/assets/a46f9158-b6ee-4340-bf77-f7eea2495848)
 
    ```
    # To see the files inside the stash provide the index, shown in the above screenshot i.e. stash@{0}
@@ -172,9 +188,9 @@ Sometimes you need to pause the work you are doing and work on something else. A
 
 # Rebase the branch
 
-Developers work on feature branches and raise PRs to merge their changes to `main` branch after review. This could leave branches, other developers are working on, out of sync. You may need to resync your branch with `main` branch before you can raise the PR. Raising the PR without syncing the changes could result in the failed build validation.
+Developers work on feature branches and raise PRs to merge their changes to `main/master` branch after review. This could leave branches, other developers are working on, out of sync. You may need to resync your branch with `main/master` branch before you can raise the PR. Raising the PR without syncing the changes could result in the failed build validation.
 
-It is recommended to `rebase` your branch with remote `main` branch.
+It is recommended to `rebase` your branch with remote `main/master` branch.
 
 1. Make sure you are on the branch you want to sync with master. If not, checkout the branch
 
@@ -185,16 +201,16 @@ It is recommended to `rebase` your branch with remote `main` branch.
 3. Fetch all the branches
 
    ```
-   git fetch
+   git fetch --all
    ```
-4. Rebase with remote `main` branch
+4. Rebase with remote `main/master` branch
 
    ```
    git rebase origin/master
    ```
    If there are no conflicts the branch will be synced with master. At that point you can unstash your work if any.
 
-5. If there are conflicts, you will be prompted to resolve the conflicts for each un synced commit in the main branch. After the conflicts are resolved. You can continue with the rebase activity until all of the commits are synced. 
+5. If there are conflicts, you will be prompted to resolve the conflicts for each un synced commit in the main/master branch. After the conflicts are resolved. You can continue with the rebase activity until all of the commits are synced. 
 
    ```
    git rebase --continue
@@ -203,7 +219,7 @@ It is recommended to `rebase` your branch with remote `main` branch.
 
 # Deleting branches
 
-Once your local branch(es) is/are merged into main branch, you can safely delete your local branch
+Once your local branch(es) is/are merged into main/master branch, you can safely delete your local branch
 
 ## Deleting a single branch
 
@@ -220,3 +236,12 @@ git checkout master
 
 git branch -D @(git branch | select-string -NotMatch "main" | Foreach {$_.Line.Trim()})
 ```
+
+## Deleting reference to the remote branch
+Once the branch is deleted both remotely and locally, you can delete the reference.
+
+```
+git remote prune origin
+```
+
+The above command will remove the reference to all remotely delete branch.
